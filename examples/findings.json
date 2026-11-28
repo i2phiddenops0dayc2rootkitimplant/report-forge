@@ -1,0 +1,42 @@
+{
+  "title": "Example Engagement Report",
+  "scope": "Configuration review of the reserved addresses 192.0.2.10 and 192.0.2.20 and the reserved name example.net, as recorded in this input file.",
+  "methodology": "Local review of supplied configuration extracts and evidence identifiers. Findings were validated, deduplicated, and arranged by severity. This tool performs no network access and does not open evidence files.",
+  "timeline": [
+    { "date": "2026-11-24", "event": "Scope agreed and evidence bundle received" },
+    { "date": "2026-11-26", "event": "Configuration review completed" },
+    { "date": "2026-11-28", "event": "Findings consolidated into this report" }
+  ],
+  "findings": [
+    {
+      "id": "RF-001",
+      "title": "Remote administration exposed on a management interface",
+      "severity": "high",
+      "affected_assets": ["192.0.2.10", "admin.example.net"],
+      "evidence_refs": ["EV-101", "EV-102"],
+      "impact": "An administration service is reachable from a wider network segment than the access policy allows.",
+      "remediation": "Restrict the management interface to the approved network segment and confirm the rule with a policy review.",
+      "status": "open"
+    },
+    {
+      "id": "RF-002",
+      "title": "Audit logging omits authentication events",
+      "severity": "medium",
+      "affected_assets": ["192.0.2.20"],
+      "evidence_refs": ["EV-203"],
+      "impact": "Successful and failed logins cannot be reconstructed from the local audit trail.",
+      "remediation": "Enable the documented authentication audit rules and verify that events reach the central collector.",
+      "status": "in_progress"
+    },
+    {
+      "id": "RF-003",
+      "title": "Stale service account remains enabled",
+      "severity": "low",
+      "affected_assets": ["example.net"],
+      "evidence_refs": ["EV-301"],
+      "impact": "An account without a current owner remains available for interactive use.",
+      "remediation": "Confirm ownership and disable the account if no active dependency exists.",
+      "status": "mitigated"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example Engagement Report</title>
+<style>
+:root { color-scheme: light; }
+body { font-family: Georgia, 'Times New Roman', serif; margin: 0 auto;
+       max-width: 60rem; padding: 2rem 1.25rem 4rem; color: #1b2430;
+       line-height: 1.55; background: #fbfaf7; }
+h1 { font-size: 2rem; border-bottom: 2px solid #1b2430; padding-bottom: .4rem; }
+h2 { margin-top: 2.2rem; font-size: 1.3rem; color: #28415f; }
+h3 { margin-top: 1.6rem; font-size: 1.1rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #c9d0d8; padding: .45rem .6rem; text-align: left; }
+th { background: #eef2f6; }
+code { background: #eef2f6; padding: .1rem .25rem; }
+.finding { border-left: 3px solid #28415f; padding-left: 1rem; margin-bottom: 1.6rem; }
+.meta { color: #526274; font-size: .95rem; }
+footer { margin-top: 3rem; border-top: 1px solid #c9d0d8; padding-top: 1rem;
+         color: #526274; font-size: .9rem; }
+
+</style>
+</head>
+<body>
+<h1>Example Engagement Report</h1>
+<p class="meta">Report date: 2026-11-28 | Unique findings: 3</p>
+<h2>Scope</h2>
+<p>Configuration review of the reserved addresses 192.0.2.10 and 192.0.2.20 and the reserved name example.net, as recorded in this input file.</p>
+<h2>Methodology</h2>
+<p>Local review of supplied configuration extracts and evidence identifiers. Findings were validated, deduplicated, and arranged by severity. This tool performs no network access and does not open evidence files.</p>
+<h2>Severity distribution</h2>
+<table><thead><tr><th>Severity</th><th>Count</th></tr></thead><tbody>
+<tr><td>critical</td><td>0</td></tr>
+<tr><td>high</td><td>1</td></tr>
+<tr><td>medium</td><td>1</td></tr>
+<tr><td>low</td><td>1</td></tr>
+<tr><td>informational</td><td>0</td></tr>
+</tbody></table>
+<h2>Timeline</h2>
+<table><thead><tr><th>Date</th><th>Event</th></tr></thead><tbody>
+<tr><td>2026-11-24</td><td>Scope agreed and evidence bundle received</td></tr>
+<tr><td>2026-11-26</td><td>Configuration review completed</td></tr>
+<tr><td>2026-11-28</td><td>Findings consolidated into this report</td></tr>
+</tbody></table>
+<h2>Findings</h2>
+<section class="finding">
+<h3>RF-001 - Remote administration exposed on a management interface</h3>
+<p class="meta">Severity: high | Status: open</p>
+<p><strong>Affected assets:</strong> 192.0.2.10, admin.example.net</p>
+<p><strong>Evidence refs:</strong> EV-101, EV-102</p>
+<p><strong>Impact:</strong> An administration service is reachable from a wider network segment than the access policy allows.</p>
+<p><strong>Remediation:</strong> Restrict the management interface to the approved network segment and confirm the rule with a policy review.</p>
+</section>
+<section class="finding">
+<h3>RF-002 - Audit logging omits authentication events</h3>
+<p class="meta">Severity: medium | Status: in_progress</p>
+<p><strong>Affected assets:</strong> 192.0.2.20</p>
+<p><strong>Evidence refs:</strong> EV-203</p>
+<p><strong>Impact:</strong> Successful and failed logins cannot be reconstructed from the local audit trail.</p>
+<p><strong>Remediation:</strong> Enable the documented authentication audit rules and verify that events reach the central collector.</p>
+</section>
+<section class="finding">
+<h3>RF-003 - Stale service account remains enabled</h3>
+<p class="meta">Severity: low | Status: mitigated</p>
+<p><strong>Affected assets:</strong> example.net</p>
+<p><strong>Evidence refs:</strong> EV-301</p>
+<p><strong>Impact:</strong> An account without a current owner remains available for interactive use.</p>
+<p><strong>Remediation:</strong> Confirm ownership and disable the account if no active dependency exists.</p>
+</section>
+<h2>Appendix</h2>
+<ul>
+<li>Input file: findings.json</li>
+<li>Findings in input: 3</li>
+<li>Unique findings: 3</li>
+<li>Duplicates merged: 0</li>
+</ul>
+<footer>Asset names and evidence refs are copied from the input without lookup or network access.</footer>
+</body>
+</html>
